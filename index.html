@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Collection Pokémon Interactive</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    padding: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    text-align: center;
+  }
+
+  .card img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+  }
+
+  .grayscale img {
+    filter: grayscale(100%) brightness(60%);
+  }
+
+  label {
+    margin-top: 8px;
+    display: block;
+    font-weight: bold;
+  }
+
+  .check-block {
+    margin-top: 5px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Ma Collection Pokémon (Version Interactive)</h1>
+<p>Coche les cartes que tu possèdes :</p>
+
+<div class="grid">
+
+  <!-- Carte 1 -->
+  <div class="card grayscale" id="card-1">
+    <img src="https://images.pokemontcg.io/swsh12/1.png" alt="Carte 1">
+    <label>Carte 1</label>
+    <div class="check-block">
+      <input type="checkbox" onchange="toggleCard('card-1')" />
+      Je possède cette carte
+    </div>
+  </div>
+
+  <!-- Carte 2 -->
+  <div class="card grayscale" id="card-2">
+    <img src="https://images.pokemontcg.io/swsh12/2.png" alt="Carte 2">
+    <label>Carte 2</label>
+    <div class="check-block">
+      <input type="checkbox" onchange="toggleCard('card-2')" />
+      Je possède cette carte
+    </div>
+  </div>
+
+  <!-- Carte 3 -->
+  <div class="card grayscale" id="card-3">
+    <img src="https://images.pokemontcg.io/swsh12/3.png" alt="Carte 3">
+    <label>Carte 3</label>
+    <div class="check-block">
+      <input type="checkbox" onchange="toggleCard('card-3')" />
+      Je possède cette carte
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleCard(id) {
+    let card = document.getElementById(id);
+    card.classList.toggle('grayscale');
+  }
+</script>
+
+</body>
+</html>
